@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/playwright-report
+/test-results
+/blob-report
+/playwright/.cache
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# env files: never commit real configuration (the example is safe to commit)
+.env*
+!.env.example
+
+# platforms
+.vercel
+.open-next
+.wrangler
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

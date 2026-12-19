@@ -1,0 +1,69 @@
+# Demo site + the three backends, each in its lightweight offline mode
+# (in-memory stores, fake/demo LLMs, no API keys, no Postgres/Redis needed).
+#
+#   docker compose up --build          # http://localhost:3000 (live mode against local backends)
+#   DEMO_MODE=true docker compose up   # same stack, site still serves scripted responses
+#
+# Expects the backend repositories cloned as siblings of this one:
+#   ../enterprise-rag-platform  ../llm-gateway  ../agent-workflow-platform
+# To use published images instead, replace each `build:` with e.g.
+#   image: ghcr.io/saketodin/llm-gateway:latest   (only if you publish them)
+# For the full production-style stacks (Postgres, Redis, workers, Grafana) use each
+# backend's own docker-compose.yml.
+
+services:
+  web:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      DEMO_MODE: ${DEMO_MODE:-false}
+      RAG_API_URL: http://rag:8000
+      RAG_API_KEY: ${RAG_API_KEY:-dev-key}
+      GATEWAY_API_URL: http://gateway:8000
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY:-dev-key-acme}
+      AGENT_API_URL: http://agent:8000
+      AGENT_API_KEY: ${AGENT_API_KEY:-dev-key}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
+      TRUST_PROXY_HEADERS: "false" # exposed directly, not behind a proxy
+    depends_on:
+      rag: { condition: service_healthy }
+      gateway: { condition: service_healthy }
+      agent: { condition: service_healthy }
+
+  rag:
+    build: ../enterprise-rag-platform
+    environment:
+      RAG_ENV: dev
+      RAG_VECTOR_BACKEND: memory
+      RAG_CACHE_BACKEND: memory
+      RAG_QUEUE_BACKEND: memory
+      RAG_LLM_PROVIDER: ${RAG_LLM_PROVIDER:-fake}
+      RAG_EMBEDDING_PROVIDER: hashing
+      RAG_API_KEYS: ${RAG_API_KEYS:-dev-key:acme}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8001:8000"]
+
+  gateway:
+    build: ../llm-gateway
+    # One worker: in-memory cache and rate limits are per process.
+    command:
+      ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers"]
+    environment:
+      GW_ENV: dev
+      GW_PROVIDER_MODE: ${GW_PROVIDER_MODE:-fake}
+      GW_STATE_BACKEND: memory
+      GW_USAGE_BACKEND: memory
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8002:8000"]
+
+  agent:
+    build: ../agent-workflow-platform
+    environment:
+      AWP_ENV: dev
+      AWP_STORE_BACKEND: memory
+      AWP_QUEUE_BACKEND: memory
+      AWP_EVENTS_BACKEND: memory
+      AWP_LLM_PROVIDER: ${AWP_LLM_PROVIDER:-demo}
+      AWP_API_KEYS: ${AWP_API_KEYS:-dev-key:acme}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8003:8000"]
