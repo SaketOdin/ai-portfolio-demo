@@ -170,6 +170,19 @@ docs/                        Architecture, ADRs, deployment, interview guide
 Built with AI assistance (Claude). Design decisions and trade-offs are documented in
 [`docs/`](docs/).
 
+## Run in a dev container
+
+Needs Docker Desktop and VS Code with the **Dev Containers** extension (or the `devcontainer` CLI).
+Open the repo and choose **Reopen in Container**. It installs the dependencies, so the commands below work as-is:
+
+```bash
+npm test
+```
+
+Ports forwarded to your machine: 3000. The same setup is built and tested in CI (`.github/workflows/devcontainer.yml`).
+
+For the Playwright e2e tests, run `npx playwright install --with-deps chromium` once inside the container.
+
 ## License
 
 [MIT](LICENSE)
