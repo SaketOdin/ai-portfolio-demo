@@ -1,15 +1,16 @@
 {
   "name": "ai-portfolio-demo",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
-  "forwardPorts": [
-    3000
-  ],
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "forwardPorts": [3000],
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    }
+  },
   "postCreateCommand": "npm ci --no-audit --no-fund",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "dbaeumer.vscode-eslint"
-      ]
+      "extensions": ["dbaeumer.vscode-eslint"]
     }
   }
 }
