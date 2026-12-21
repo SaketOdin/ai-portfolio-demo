@@ -102,11 +102,11 @@ export default function Home() {
           : a retrieval-augmented generation platform, an LLM gateway, and a durable agent platform, with this
           Next.js front end over them.
         </p>
-        <p
-          className="max-w-3xl rounded-md border border-dashed border-border bg-bg-subtle px-4 py-3 text-sm text-muted"
-          data-testid="bio-placeholder"
-        >
-          {SITE.bioPlaceholder}
+        <p className="max-w-3xl text-muted" data-testid="bio">
+          {SITE.bio}{" "}
+          <a className="font-medium text-fg underline underline-offset-2" href={SITE.linkedin}>
+            LinkedIn
+          </a>
         </p>
         <div className="flex flex-wrap gap-3">
           {PROJECTS.map((p) => (

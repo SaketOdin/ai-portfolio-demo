@@ -8,7 +8,7 @@ test.describe("demo mode smoke", () => {
     for (const repo of ["enterprise-rag-platform", "llm-gateway", "agent-workflow-platform"]) {
       await expect(page.locator(`a[href="https://github.com/SaketOdin/${repo}"]`).first()).toBeVisible();
     }
-    await expect(page.getByTestId("bio-placeholder")).toBeVisible();
+    await expect(page.getByTestId("bio")).toBeVisible();
   });
 
   test("skip link and theme toggle work from the keyboard", async ({ page }) => {

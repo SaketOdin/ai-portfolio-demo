@@ -1,11 +1,10 @@
-/** Static site content. Everything personal is a placeholder for the owner to fill in. */
+/** Static site content. */
 export const SITE = {
   handle: "SaketOdin",
   github: "https://github.com/SaketOdin",
   repo: "https://github.com/SaketOdin/ai-portfolio-demo",
-  /** TODO(owner): replace with your own short bio. Intentionally not invented. */
-  bioPlaceholder:
-    "[Bio placeholder: add a two-sentence introduction here: current focus, what you are looking for, and how to reach you.]",
+  bio: "Technical Architect with 14+ years building enterprise insurance platforms on .NET and Azure, now designing and building hands-on AI systems: RAG, agents, evaluation and MLOps. Open to Technical Architect roles with hands-on AI.",
+  linkedin: "https://www.linkedin.com/in/saket-gupta-11739523/",
 } as const;
 
 export interface Project {

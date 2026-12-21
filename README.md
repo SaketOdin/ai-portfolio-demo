@@ -163,7 +163,6 @@ docs/                        Architecture, ADRs, deployment, interview guide
 - The only performance numbers on the site are the gateway's published benchmarks,
   copied verbatim with their machine caveat from
   [llm-gateway docs/BENCHMARKS.md](https://github.com/SaketOdin/llm-gateway/blob/main/docs/BENCHMARKS.md).
-- The landing page bio is a placeholder for the owner to fill in (`src/lib/site.ts`).
 
 ## Design docs
 
