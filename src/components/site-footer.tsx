@@ -8,8 +8,8 @@ export function SiteFooter() {
           Built by{" "}
           <a className="underline underline-offset-2 hover:text-fg" href={SITE.github}>
             {SITE.handle}
-          </a>{" "}
-          with AI assistance (Claude).
+          </a>
+          .
         </p>
         <p>
           <a className="underline underline-offset-2 hover:text-fg" href={SITE.repo}>

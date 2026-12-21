@@ -165,9 +165,9 @@ docs/                        Architecture, ADRs, deployment, interview guide
   [llm-gateway docs/BENCHMARKS.md](https://github.com/SaketOdin/llm-gateway/blob/main/docs/BENCHMARKS.md).
 - The landing page bio is a placeholder for the owner to fill in (`src/lib/site.ts`).
 
-## How this was built
+## Design docs
 
-Designed and directed by Saket Gupta; code largely written with Claude (AI pair-programmer). Design decisions and trade-offs are documented in
+Design decisions and trade-offs are documented in
 [`docs/`](docs/).
 
 ## Run in a dev container
