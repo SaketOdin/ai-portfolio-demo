@@ -11,6 +11,25 @@ test.describe("demo mode smoke", () => {
     await expect(page.getByTestId("bio")).toBeVisible();
   });
 
+  test("portfolio page has contact, project links and a share preview", async ({ page, request }) => {
+    await page.goto("/portfolio");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Saket Gupta");
+    await expect(page.getByRole("link", { name: "Contact me on LinkedIn" })).toBeVisible();
+    await expect(page.locator('a[href="https://github.com/SaketOdin/guarded-llm-gateway"]')).toBeVisible();
+    const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const res = await request.get(new URL(image!).pathname + new URL(image!).search);
+    expect(res.headers()["content-type"]).toBe("image/png");
+  });
+
+  test("portfolio link can be copied", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/portfolio");
+    await page.waitForLoadState("networkidle"); // wait for hydration
+    await page.getByRole("button", { name: "Copy link" }).click();
+    await expect(page.getByText("Link copied")).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/portfolio$/);
+  });
+
   test("skip link and theme toggle work from the keyboard", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Tab");
