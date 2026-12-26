@@ -102,6 +102,14 @@ describe("guard", () => {
     resetRateLimiter();
   });
 
+  it("keeps the write budget when reads are interleaved", () => {
+    const allowed = Array.from({ length: 6 }, () => {
+      guard(new Request("http://localhost/api/gateway/models"), "read");
+      return guard(new Request("http://localhost/api/rag/query", { method: "POST" }), "rag").ok;
+    });
+    expect(allowed).toEqual([true, true, false, false, false, false]);
+  });
+
   it("rate limits per IP and route group, with headers", () => {
     const req = () =>
       new Request("http://localhost/api/rag/query", {
