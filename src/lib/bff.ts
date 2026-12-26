@@ -17,21 +17,22 @@ export const MAX_BODY_BYTES = 16 * 1024;
 
 export type RouteGroup = "rag" | "gateway" | "agent" | "read";
 
-let limiter: TokenBucketLimiter | undefined;
-let limiterCapacity = 0;
+// One limiter per capacity: reads and writes have different budgets, and sharing a single
+// limiter would drop every bucket each time the two kinds of request alternate.
+const limiters = new Map<number, TokenBucketLimiter>();
 
 function getLimiter(capacity: number): TokenBucketLimiter {
-  if (!limiter || limiterCapacity !== capacity) {
+  let limiter = limiters.get(capacity);
+  if (!limiter) {
     limiter = new TokenBucketLimiter({ capacity });
-    limiterCapacity = capacity;
+    limiters.set(capacity, limiter);
   }
   return limiter;
 }
 
 /** Test hook. */
 export function resetRateLimiter(): void {
-  limiter = undefined;
-  limiterCapacity = 0;
+  limiters.clear();
 }
 
 export function rateLimitHeaders(rl: RateLimitResult): Record<string, string> {
